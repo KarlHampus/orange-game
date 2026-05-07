@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Clicker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: #87ceeb;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .score {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            color: white;
+            z-index: 10;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .orange {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 35% 35%, #ffa500, #ff8c00);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+            user-select: none;
+        }
+        .orange:hover {
+            transform: scale(1.1);
+        }
+        .orange:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="gameArea">
+        <div class="score">Score: <span id="scoreValue">0</span></div>
+    </div>
+
+    <script>
+        let score = 0;
+        const gameArea = document.getElementById('gameArea');
+        const scoreValue = document.getElementById('scoreValue');
+
+        function createOrange() {
+            const orange = document.createElement('div');
+            orange.className = 'orange';
+
+            const x = Math.random() * (gameArea.clientWidth - 60);
+            const y = Math.random() * (gameArea.clientHeight - 60);
+
+            orange.style.left = x + 'px';
+            orange.style.top = y + 'px';
+
+            orange.onclick = (e) => {
+                e.stopPropagation();
+                score++;
+                scoreValue.textContent = score;
+                orange.remove();
+                createOrange();
+            };
+
+            gameArea.appendChild(orange);
+        }
+
+        createOrange();
+    </script>
+</body>
+</html>
